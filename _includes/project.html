@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }} - Lisa Mag</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <p><a href="/">← back</a></p>
+
+        <header class="project-header">
+          <h1>{{ title }}</h1>
+          <p class="project-meta">
+            {{ category }}{% if year %} · {{ year }}{% endif %}
+          </p>
+        </header>
+
+        <div class="project-text">{{ content }}</div>
+
+        <div class="project-photos">
+          {% for photo in photos %}
+          <img src="{{ photo }}" alt="{{ title }}" />
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
