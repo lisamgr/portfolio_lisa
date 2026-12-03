@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Lisa Mag - UI/UX Designer</title>
+    <title>Lisa Mag – Designer</title>
+    <meta
+      name="description"
+      content="Portfolio of Lisa Mag, brand, product and UI/UX designer."
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="/vendor/assets/justified-gallery.css" />
 
     <link
       rel="stylesheet"
@@ -21,60 +28,83 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <noscript
+      ><style>
+        .wall {
+          opacity: 1;
+        }
+      </style></noscript
+    >
   </head>
 
   <body>
-    <!-- Main navigation -->
-    <header>
-      <nav class="main-nav">
-        <!-- Navigation à définir -->
-      </nav>
-    </header>
-
     <main>
       <div class="container">
+        <!-- Header -->
+        <header class="site-header">
+          <h1>Lisa Mag</h1>
+          <p>Brand, Product & UI/UX Designer</p>
+        </header>
+
         <!-- Hero -->
         <section class="hero">
-          <div class="hero-title">
-            <h1>Lisa Mag</h1>
-            <p>Brand, Product & UI/UX Designer</p>
-          </div>
-
           <div class="hero-text">
             <p>
-              With a background in <em class="peach">print</em> and
-              <em class="mint">graphic design</em>. I'm currently completing a
-              UI/UX program at Cepegra, exploring how design shapes the way
-              people feel and move through digital spaces. When I'm not
-              designing, you'll find me lost in
-              <em class="lavender">music</em> or deep in a
-              <em class="sky">video game</em>.
+              I started out in <em class="peach">print</em>, fell for
+              <em class="mint">graphic design</em>, and now I design for screens
+              too. The rest of my time goes to
+              <em class="lavender">music</em> and
+              <em class="sky">video games</em>, mostly lost in one or deep in
+              the other.
             </p>
           </div>
+
+          <p class="hero-cta">
+            Got a project?
+            <a
+              href="https://www.linkedin.com/in/lisa-mag-773380388/"
+              class="copy-email"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Say hello →
+            </a>
+          </p>
         </section>
 
         <!-- Categories -->
         <nav class="nav-tab" aria-label="Project categories">
+          <span class="tab-pill"></span>
           <button class="tab active" data-category="all">All</button>
           <button class="tab" data-category="uiux">UI/UX</button>
           <button class="tab" data-category="graphic-design">
             Graphic Design
           </button>
-          <button class="tab" data-category="print">Print</button>
+          <button class="tab" data-category="packaging">Packaging</button>
         </nav>
 
         <!-- Gallery -->
-    <section class="portfolio" id="all">
- <div id="gallery" class="justified-gallery">
-  {% for project in collections.projects %}
-    <a href="{{ project.url }}" data-category="{{ project.data.category }}" data-title="{{ project.data.title }}">
-      <img src="{{ project.data.cover }}" alt="{{ project.data.title }}">
-    </a>
-  {% endfor %}
-</div>
-</section>
-          <!-- Projects -->
+        <section class="portfolio" id="all">
+          <div id="gallery" class="wall">
+            {% for project in collections.projectsOrdered %}
+            <a
+              href="{{ project.url }}"
+              data-category="{{ project.data.category }}"
+            >
+              <img
+                src="{{ project.data.cover }}"
+                alt="{{ project.data.title }}"
+              />
+              <span class="caption">
+                <strong>{{ project.data.title }}</strong>
+                <em>{{ project.data.category | replace: "-", " " }}</em>
+              </span>
+              <span class="arrow material-symbols-outlined">north_east</span>
+            </a>
+            {% endfor %}
+          </div>
         </section>
+
         <!-- Footer -->
         <footer>
           <span class="belgium">made in belgium</span>
@@ -99,43 +129,126 @@
         </footer>
       </div>
     </main>
+
     <script src="js/main.js"></script>
- <script type="module">
-  import { JustifiedGallery } from "/vendor/justified-gallery.js";
+    <script>
+      const gallery = document.getElementById("gallery");
+      const allItems = [...gallery.children];
+      const tabs = document.querySelectorAll(".tab");
+      const nav = document.querySelector(".nav-tab");
+      const pill = document.querySelector(".tab-pill");
+      const GAP = 8;
+      let current = "all";
 
-  const el = document.getElementById("gallery");
-  const original = el.innerHTML;
-  const tabs = document.querySelectorAll(".tab");
-  let gallery;
+      function movePill(tab) {
+        pill.style.width = tab.offsetWidth + "px";
+        pill.style.height = tab.offsetHeight + "px";
+        pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+        nav.dataset.active = tab.dataset.category;
+      }
 
-  function show(category) {
-    if (gallery) gallery.destroy();
+      function columnCount() {
+        if (window.innerWidth <= 700) return 2;
+        if (window.innerWidth <= 1100) return 3;
+        return 4;
+      }
 
-    // reset to the initial state
-    el.innerHTML = original;
-    el.removeAttribute("style");
-    el.className = "justified-gallery";
+      // Every column ends at the same height: the last tile of each column
+      // stretches (and is cropped slightly) to match the tallest column.
+      function equalize() {
+        const cols = [...gallery.children];
 
-    // keep only the projects of this category
-    if (category !== "all") {
-      el.querySelectorAll("a").forEach((a) => {
-        if (!a.dataset.category.split(" ").includes(category)) a.remove();
+        cols.forEach((c) => {
+          if (c.lastElementChild) c.lastElementChild.style.height = "";
+        });
+
+        const max = Math.max(...cols.map((c) => c.offsetHeight));
+
+        cols.forEach((c) => {
+          const last = c.lastElementChild;
+          if (last) {
+            last.style.height =
+              last.offsetHeight + (max - c.offsetHeight) + "px";
+          }
+        });
+      }
+
+      function render() {
+        const n = columnCount();
+        const cols = Array.from({ length: n }, () => {
+          const col = document.createElement("div");
+          col.className = "wall-col";
+          return col;
+        });
+
+        gallery.replaceChildren(...cols);
+
+        // Clear heights left over from the previous layout
+        allItems.forEach((a) => (a.style.height = ""));
+
+        const colW = (gallery.clientWidth - GAP * (n - 1)) / n;
+        const heights = Array(n).fill(0);
+
+        // Each tile goes into the currently shortest column
+        allItems
+          .filter(
+            (a) =>
+              current === "all" ||
+              a.dataset.category.split(" ").includes(current),
+          )
+          .forEach((a) => {
+            const img = a.querySelector("img");
+            const ratio = img.naturalHeight / img.naturalWidth || 1;
+            const h = Math.min(ratio * colW, 640);
+            const i = heights.indexOf(Math.min(...heights));
+            cols[i].appendChild(a);
+            heights[i] += h + GAP;
+          });
+
+        equalize();
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          movePill(tab);
+          current = tab.dataset.category;
+          render();
+        });
       });
-    }
 
-    gallery = new JustifiedGallery(el, { rowHeight: 250, margins: 12 });
-    gallery.init();
-  }
+      let lastN = columnCount();
+      const activeTab = () => document.querySelector(".tab.active");
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      show(tab.dataset.category);
-    });
-  });
+      window.addEventListener("resize", () => {
+        movePill(activeTab());
+        if (columnCount() !== lastN) {
+          lastN = columnCount();
+          render();
+        } else {
+          equalize();
+        }
+      });
 
-  show("all");
-</script>
+      // Wait for the images so we know their sizes, then lay out the wall
+      Promise.all(
+        allItems.map((a) =>
+          a
+            .querySelector("img")
+            .decode()
+            .catch(() => {}),
+        ),
+      ).then(() => {
+        render();
+        gallery.classList.add("ready");
+      });
+
+      movePill(activeTab());
+
+      // Re-place the pill whenever a tab changes size (e.g. when Inter loads)
+      const ro = new ResizeObserver(() => movePill(activeTab()));
+      tabs.forEach((t) => ro.observe(t));
+    </script>
   </body>
 </html>

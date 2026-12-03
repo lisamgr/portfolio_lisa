@@ -1,11 +1,17 @@
 ---
 title: Nuch
-category: uiux
-year: 2026
+category: packaging
+year: 2024
+role: Packaging & identity
+tools: Illustrator, Photoshop
+order: 10
 cover: /assets/images/nuch.png
+intro: "Nuch - Packaging & Brand Identity"
 photos:
-  - /assets/images/nuch.png
-  - /assets/images/console.png
+  - src: /assets/images/nuch.png
+    size: full
+  - src: /assets/images/nuch2.png
+    size: full
 ---
 
-Ici, le texte de la page du projet.
+Bold, vibrant packaging design for Nuch, a vegan peanut butter crafted with dates and cinnamon. Designed with expressive color blocking, bilingual nutrition details, and clear shelf hierarchy to stand out in the food aisle.

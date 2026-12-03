@@ -3,28 +3,85 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ title }} - Lisa Mag</title>
+
+    <title>{{ title }} – Lisa Mag</title>
+    <meta name="description" content="{{ intro | default: title }}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+    />
     <link rel="stylesheet" href="/style.css" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
+
   <body>
-    <main>
-      <div class="container">
-        <p><a href="/">← back</a></p>
+    <main class="project" data-category="{{ category }}">
+      <div class="container-project">
+        <!-- Header -->
 
-        <header class="project-header">
-          <h1>{{ title }}</h1>
-          <p class="project-meta">
-            {{ category }}{% if year %} · {{ year }}{% endif %}
-          </p>
-        </header>
+        <a class="back" href="/">← all work</a>
 
+        <h1 class="project-title">{{ title }}</h1>
+
+        <!-- Info row -->
+        <dl class="meta">
+          <div>
+            <dt>category</dt>
+            <dd class="cat">{{ category | replace: "-", " " }}</dd>
+          </div>
+          {% if year %}
+          <div>
+            <dt>year</dt>
+            <dd>{{ year }}</dd>
+          </div>
+          {% endif %} {% if role %}
+          <div>
+            <dt>role</dt>
+            <dd>{{ role }}</dd>
+          </div>
+          {% endif %} {% if tools %}
+          <div>
+            <dt>tools</dt>
+            <dd>{{ tools }}</dd>
+          </div>
+          {% endif %}
+        </dl>
+
+        <!-- Intro and optional longer text -->
+        {% if intro %}
+        <p class="intro">{{ intro }}</p>
+        {% endif %} {% if content != "" %}
         <div class="project-text">{{ content }}</div>
+        {% endif %}
 
-        <div class="project-photos">
-          {% for photo in photos %}
-          <img src="{{ photo }}" alt="{{ title }}" />
+        <!-- Photos -->
+        <section class="photos">
+          {% for photo in photos %} {% assign src = photo.src | default: photo
+          %}
+          <img
+            class="{% if photo.size == 'half' %}half{% else %}full{% endif %}"
+            src="{{ src }}"
+            alt="{{ photo.alt | default: title }}"
+          />
           {% endfor %}
+        </section>
+
+        <!-- Next project -->
+        {% assign next = collections.projectsOrdered | getNextCollectionItem:
+        page %} {% unless next %} {% assign next = collections.projectsOrdered |
+        first %} {% endunless %} {% if next and next.url != page.url %}
+        <div class="next">
+          <span>next project</span>
+          <a href="{{ next.url }}">{{ next.data.title }} →</a>
         </div>
+        {% endif %}
       </div>
     </main>
   </body>
