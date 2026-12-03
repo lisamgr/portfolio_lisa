@@ -4,11 +4,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("*.png");
   eleventyConfig.addPassthroughCopy("site.webmanifest");
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/justified-gallery/dist/justified-gallery.js":
-      "vendor/justified-gallery.js",
-  });
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/justified-gallery/dist/assets": "vendor/assets",
-  });
+  eleventyConfig.addPassthroughCopy("CNAME");
+
+  // Projects sorted by "order" (lowest first), then newest first
+  eleventyConfig.addCollection("projectsOrdered", (api) =>
+    api
+      .getFilteredByTag("projects")
+      .sort(
+        (a, b) =>
+          (a.data.order ?? 999) - (b.data.order ?? 999) || b.date - a.date,
+      ),
+  );
 }
