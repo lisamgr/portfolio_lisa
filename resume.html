@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Resume – Lisa Mag</title>
+    <title>Résumé – Lisa Mag</title>
     <meta
       name="description"
-      content="Resume of Lisa Mag, brand, product and UI/UX designer."
+      content="Résumé of Lisa Mag, brand, product and UI/UX designer."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="/style.css" />
 
@@ -22,85 +22,105 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "light";
+      } catch {}
+    </script>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
-    <main>
-      <div class="container">
-        <!-- Header -->
-        <header class="site-header">
-          <a class="brand" href="/">lisa mag</a>
-          <p>Brand, Product & UI/UX Designer</p>
-        </header>
-
-        <a class="back" href="/">← all work</a>
-
-        <h1 class="project-title">Resume</h1>
-
-        <p class="intro">
-          There you go :) grab the printable version if you need it on paper.
-        </p>
-
-        <!-- PDF preview -->
-        <div class="resume-preview">
-          <object
-            data="/assets/files/Lisa_Mag-Resume.pdf"
-            type="application/pdf"
-            title="Lisa Mag Resume preview"
-          >
-            <p class="resume-fallback">
-              Your browser can't display the PDF inline.
-              <a
-                href="/assets/files/Lisa_Mag-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Open the resume directly</a
-              >.
-            </p>
-          </object>
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="panel project-sidebar">
+        <div>
+          <a href="/" class="sidebar-home">Lisa Mag</a>
+          <p class="sidebar-role">Brand, Product and UI/UX designer</p>
+          <a href="/" class="back">← all work</a>
         </div>
 
-        <div class="resume-cta">
-          <a
-            href="/assets/files/Lisa_Mag-Resume.pdf"
-            class="button"
-            target="_blank"
-            rel="noopener"
-            >View full screen</a
+        <div class="panel-foot">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
           >
-          <a
-            href="/assets/files/Lisa_Mag-Resume-Print.pdf"
-            class="button"
-            download="Lisa_Mag-Resume-Print.pdf"
-            >Printable version (B&amp;W)</a
-          >
-        </div>
+            <span class="theme-icon">☾</span>
+            <span class="theme-label">Dark mode</span>
+          </button>
 
-        <!-- Footer -->
-        <footer>
-          <span class="belgium">made in belgium</span>
+          <h2>Based in</h2>
+          <p>Belgium</p>
 
-          <nav class="socials">
-            <a href="/resume/">resume</a>
-
+          <h2>Elsewhere</h2>
+          <p class="links">
             <a
               href="https://www.behance.net/lisamag"
               target="_blank"
               rel="noopener noreferrer"
+              >Behance</a
             >
-              behance ↗
-            </a>
-
             <a
               href="https://www.linkedin.com/in/lisa-mag-773380388"
               target="_blank"
               rel="noopener noreferrer"
+              >Linkedin</a
             >
-              linkedin ↗
-            </a>
-          </nav>
-        </footer>
-      </div>
-    </main>
+            <a href="/resume/">Résumé</a>
+            <a href="mailto:ton@email.com">Email</a>
+          </p>
+
+          <img
+            class="avatar"
+            src="/assets/images/avatar.png"
+            alt=""
+            onerror="this.hidden = true"
+          />
+        </div>
+      </aside>
+
+      <!-- Resume content -->
+      <main>
+        <div class="container">
+          <div class="resume-preview">
+            <object
+              data="/assets/files/Lisa_Mag-Resume.pdf"
+              type="application/pdf"
+              title="Lisa Mag Resume preview"
+            >
+              <p class="resume-fallback">
+                Your browser can't display the PDF inline.
+                <a
+                  href="/assets/files/Lisa_Mag-Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open the resume directly</a
+                >.
+              </p>
+            </object>
+          </div>
+
+          <div class="resume-cta">
+            <a
+              href="/assets/files/Lisa_Mag-Resume.pdf"
+              class="button"
+              target="_blank"
+              rel="noopener"
+              >View full screen</a
+            >
+            <a
+              href="/assets/files/Lisa_Mag-Resume-Print.pdf"
+              class="button"
+              download="Lisa_Mag-Resume-Print.pdf"
+              >Printable version (B&amp;W)</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
