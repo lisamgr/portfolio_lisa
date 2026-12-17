@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="/style.css" />
 
@@ -19,70 +19,124 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "light";
+      } catch {}
+    </script>
   </head>
 
   <body>
-    <main class="project" data-category="{{ category }}">
-      <div class="container-project">
-        <!-- Header -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="panel project-sidebar">
+        <div>
+          <a href="/" class="sidebar-home">Lisa Mag</a>
+          <p class="sidebar-role">Brand, Product and UI/UX designer</p>
+          <a href="/" class="back">← all work</a>
+        </div>
 
-        <a class="back" href="/">← all work</a>
+        <div class="panel-foot">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="theme-icon">☾</span>
+            <span class="theme-label">Dark mode</span>
+          </button>
 
-        <h1 class="project-title">{{ title }}</h1>
+          <h2>Based in</h2>
+          <p>Belgium</p>
 
-        <!-- Info row -->
-        <dl class="meta">
-          <div>
-            <dt>category</dt>
-            <dd class="cat">{{ category | replace: "-", " " }}</dd>
-          </div>
-          {% if year %}
-          <div>
-            <dt>year</dt>
-            <dd>{{ year }}</dd>
-          </div>
-          {% endif %} {% if role %}
-          <div>
-            <dt>role</dt>
-            <dd>{{ role }}</dd>
-          </div>
-          {% endif %} {% if tools %}
-          <div>
-            <dt>tools</dt>
-            <dd>{{ tools }}</dd>
+          <h2>Elsewhere</h2>
+          <p class="links">
+            <a
+              href="https://www.behance.net/lisamag"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Behance</a
+            >
+            <a
+              href="https://www.linkedin.com/in/lisa-mag-773380388"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Linkedin</a
+            >
+            <a href="/resume/">Résumé</a>
+            <a href="mailto:ton@email.com">Email</a>
+          </p>
+
+          <img
+            class="avatar"
+            src="/assets/images/avatar.png"
+            alt=""
+            onerror="this.hidden = true"
+          />
+        </div>
+      </aside>
+
+      <!-- Project content -->
+      <main class="project" data-category="{{ category }}">
+        <div class="container-project">
+          <h1 class="project-title">{{ title }}</h1>
+
+          <dl class="meta">
+            <div>
+              <dt>category</dt>
+              <dd class="cat">{{ category | replace: "-", " " }}</dd>
+            </div>
+            {% if year %}
+            <div>
+              <dt>year</dt>
+              <dd>{{ year }}</dd>
+            </div>
+            {% endif %} {% if role %}
+            <div>
+              <dt>role</dt>
+              <dd>{{ role }}</dd>
+            </div>
+            {% endif %} {% if tools %}
+            <div>
+              <dt>tools</dt>
+              <dd>{{ tools }}</dd>
+            </div>
+            {% endif %}
+          </dl>
+
+          {% if intro %}
+          <p class="intro">{{ intro }}</p>
+          {% endif %} {% if content != "" %}
+          <div class="project-text">{{ content }}</div>
+          {% endif %}
+
+          <section class="photos">
+            {% for photo in photos %} {% assign src = photo.src | default: photo
+            %}
+            <img
+              class="{% if photo.size == 'half' %}half{% else %}full{% endif %}"
+              src="{{ src }}"
+              alt="{{ photo.alt | default: title }}"
+            />
+            {% endfor %}
+          </section>
+
+          <!-- Next project -->
+          {% assign next = collections.projectsOrdered | getNextCollectionItem:
+          page %} {% unless next %} {% assign next = collections.projectsOrdered
+          | first %} {% endunless %} {% if next and next.url != page.url %}
+          <div class="next">
+            <span>next project</span>
+            <a href="{{ next.url }}">{{ next.data.title }} →</a>
           </div>
           {% endif %}
-        </dl>
-
-        <!-- Intro and optional longer text -->
-        {% if intro %}
-        <p class="intro">{{ intro }}</p>
-        {% endif %} {% if content != "" %}
-        <div class="project-text">{{ content }}</div>
-        {% endif %}
-
-        <!-- Photos -->
-        <section class="photos">
-          {% for photo in photos %} {% assign src = photo.src | default: photo
-          %}
-          <img
-            class="{% if photo.size == 'half' %}half{% else %}full{% endif %}"
-            src="{{ src }}"
-            alt="{{ photo.alt | default: title }}"
-          />
-          {% endfor %}
-        </section>
-
-        <!-- Next project -->
-        {% assign next = collections.projectsOrdered | getNextCollectionItem:
-        page %} {% unless next %} {% assign next = collections.projectsOrdered |
-        first %} {% endunless %} {% if next and next.url != page.url %}
-        <div class="next">
-          <span>next project</span>
-          <a href="{{ next.url }}">{{ next.data.title }} →</a>
         </div>
-        {% endif %}
-      </div>
-    </main>
+      </main>
+    </div>
+
+    <script src="/js/main.js"></script>
   </body>
 </html>

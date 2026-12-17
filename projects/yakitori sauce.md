@@ -1,6 +1,7 @@
 ---
 title: Ayam - Sauce Yakitori
 category: graphic-design
+display: lightbox
 year: 2024
 role: Packaging & Label Design
 tools: Illustrator

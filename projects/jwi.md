@@ -5,7 +5,7 @@ year: 2020
 role: Brand & Editorial Design
 tools: Illustrator, InDesign
 order: 16
-cover: /assets/images/jwi.png
+cover: /assets/images/jwi-index.png
 intro: "Brand study and editorial deck"
 photos:
   - src: /assets/images/jwi1.png

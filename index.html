@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Lisa Mag – Designer</title>
+    <title>Lisa Mag – Brand, Product & UI/UX Designer</title>
     <meta
       name="description"
       content="Portfolio of Lisa Mag, brand, product and UI/UX designer."
@@ -12,170 +12,217 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="style.css" />
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-    />
+    <link rel="stylesheet" href="/style.css" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <noscript
-      ><style>
+
+    <noscript>
+      <style>
         .wall {
           opacity: 1;
         }
-      </style></noscript
-    >
+      </style>
+    </noscript>
+
+    <!-- Apply the saved theme before the page is painted -->
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "light";
+      } catch {}
+    </script>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>
-    <main>
-      <div class="container">
-        <!-- Header -->
-        <header class="site-header">
-          <h1>Lisa Mag</h1>
-          <p>Brand, Product & UI/UX Designer</p>
-        </header>
+    <div class="layout">
+      <!-- Left panel (sticky on desktop) -->
+      <aside class="panel">
+        <h1 class="title">
+          <span>Lisa</span>
+          <span>Mag</span>
+        </h1>
 
-        <!-- Hero -->
-        <section class="hero">
-          <div class="hero-text">
-            <p>
-              I started out in <em class="peach">print</em>, fell for
-              <em class="mint">graphic design</em>, and now I design for screens
-              too. The rest of my time goes to
-              <em class="lavender">music</em> and
-              <em class="sky">video games</em>, mostly lost in one or deep in
-              the other.
-            </p>
-          </div>
-
-          <p class="hero-cta">
-            Got a project or want to chat?
-            <a
-              href="https://www.linkedin.com/in/lisa-mag-773380388/"
-              class="copy-email"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Say hello →
-            </a>
+        <div class="intro">
+          <p class="who">Brand, Product and UI/UX designer</p>
+          <p class="bio">
+            I design identities, packaging, and digital products, with a
+            background in <span class="mono">print</span> and
+            <span class="mono">graphic design</span>. Based in Belgium. When I’m
+            not designing, I’m lost in music or deep in a video game.
           </p>
-        </section>
 
-        <!-- Categories -->
-        <nav class="nav-tab" aria-label="Project categories">
-          <span class="tab-pill"></span>
-          <button class="tab active" data-category="all">All</button>
-          <button class="tab" data-category="uiux">UI/UX</button>
-          <button class="tab" data-category="graphic-design">
-            Graphic Design
-          </button>
-          <button class="tab" data-category="packaging">Packaging</button>
-        </nav>
+          <a
+            class="talk"
+            href="https://www.linkedin.com/in/lisa-mag-773380388"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Let’s talk – open for projects
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 12L12 4M5 4h7v7" />
+            </svg>
+          </a>
 
-        <!-- Gallery -->
-        <section class="portfolio" id="all">
-          <div id="gallery" class="wall">
-            {% for project in collections.projectsOrdered %}
-            <a
-              href="{{ project.url }}"
-              data-category="{{ project.data.category }}"
+          <!-- Category stickers: built automatically from your projects -->
+          <nav class="stickers" id="stickers" aria-label="Project categories">
+            <button
+              type="button"
+              class="sticker active"
+              data-category="all"
+              style="--tilt: 0deg"
             >
-              <img
-                src="{{ project.data.cover }}"
-                alt="{{ project.data.title }}"
-              />
-              <span class="caption">
-                <strong>{{ project.data.title }}</strong>
-                <em>{{ project.data.category | replace: "-", " " }}</em>
-              </span>
-              <span class="arrow material-symbols-outlined">north_east</span>
-            </a>
-            {% endfor %}
-          </div>
-        </section>
+              all work
+            </button>
+          </nav>
+        </div>
 
-        <!-- Footer -->
-        <footer>
-          <span class="belgium">made in belgium</span>
+        <div class="panel-foot">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="theme-icon">☾</span>
+            <span class="theme-label">Dark mode</span>
+          </button>
 
-          <nav class="socials">
-            <a href="/resume/">resume</a>
+          <h2>Based in</h2>
+          <p>Belgium</p>
+
+          <h2>Elsewhere</h2>
+          <p class="links">
             <a
               href="https://www.behance.net/lisamag"
               target="_blank"
               rel="noopener noreferrer"
+              >Behance</a
             >
-              behance ↗
-            </a>
-
             <a
               href="https://www.linkedin.com/in/lisa-mag-773380388"
               target="_blank"
               rel="noopener noreferrer"
+              >Linkedin</a
             >
-              linkedin ↗
-            </a>
-          </nav>
-        </footer>
-      </div>
-    </main>
+            <a href="/resume/">Résumé</a>
+          </p>
 
-    <script src="js/main.js"></script>
+          <!-- footer avatar -->
+          <img
+            class="avatar"
+            src="/assets/images/avatar.png"
+            alt=""
+            onerror="this.hidden = true"
+          />
+        </div>
+      </aside>
+
+      <!-- Wall -->
+      <main>
+        <div id="gallery" class="wall">
+          {% for project in collections.projectsOrdered %} {% assign firstPhoto
+          = project.data.photos | first %}
+          <a
+            href="{{ project.url }}"
+            data-category="{{ project.data.category }}"
+            data-display="{{ project.data.display | default: 'page' }}"
+            data-full="{{ firstPhoto.src | default: firstPhoto | default: project.data.cover }}"
+          >
+            <img
+              src="{{ project.data.cover }}"
+              alt="{{ project.data.title }}"
+            />
+            <span class="caption">
+              <strong>{{ project.data.title }}</strong>
+              <em>{{ project.data.category | replace: "-", " " }}</em>
+            </span>
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 12L12 4M5 4h7v7" />
+            </svg>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </div>
+
+    <!-- Lightbox (projects with display: lightbox) -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project preview"
+      hidden
+    >
+      <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+
     <script>
+      // ---- label and colour of each category sticker ----
+      const CATEGORIES = {
+        uiux: { label: "ui/ux", color: "#ff8a5b" },
+        print: { label: "print", color: "#d9a8ff" },
+        digital: { label: "digital", color: "#ffd21f" },
+      };
+      const FALLBACK_COLORS = ["#b5ead7", "#bde0fe", "#ffb4a2", "#ffd6a5"];
+      const TILTS = [-3, 2.5, -2, 3];
+
+      const GAP = 10;
+      const MAX_H = 900;
+
       const gallery = document.getElementById("gallery");
+      const stickersEl = document.getElementById("stickers");
       const allItems = [...gallery.children];
-      const tabs = document.querySelectorAll(".tab");
-      const nav = document.querySelector(".nav-tab");
-      const pill = document.querySelector(".tab-pill");
-      const GAP = 8;
       let current = "all";
+      let lastN = 0;
 
-      function movePill(tab) {
-        pill.style.width = tab.offsetWidth + "px";
-        pill.style.height = tab.offsetHeight + "px";
-        pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
-        nav.dataset.active = tab.dataset.category;
-      }
+      const catsOf = (a) =>
+        (a.dataset.category || "").split(" ").filter(Boolean);
 
-      function columnCount() {
-        if (window.innerWidth <= 700) return 2;
-        if (window.innerWidth <= 1100) return 3;
-        return 4;
-      }
+      // ---- Stickers ----
+      const cats = [...new Set(allItems.flatMap(catsOf))];
+      const colorOf = {};
 
-      // Every column ends at the same height: the last tile of each column
-      // stretches (and is cropped slightly) to match the tallest column.
-      function equalize() {
-        const cols = [...gallery.children];
+      cats.forEach((cat, i) => {
+        const conf = CATEGORIES[cat] || {};
+        const color = conf.color || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
+        colorOf[cat] = color;
 
-        cols.forEach((c) => {
-          if (c.lastElementChild) c.lastElementChild.style.height = "";
-        });
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sticker";
+        b.dataset.category = cat;
+        b.textContent = conf.label || cat.replace(/-/g, " ");
+        b.style.setProperty("--c", color);
+        b.style.setProperty("--tilt", TILTS[i % TILTS.length] + "deg");
+        stickersEl.append(b);
+      });
 
-        const max = Math.max(...cols.map((c) => c.offsetHeight));
+      // Hover accent of each project = colour of its first category
+      allItems.forEach((a) => {
+        const first = catsOf(a)[0];
+        if (first) a.style.setProperty("--accent", colorOf[first]);
+      });
 
-        cols.forEach((c) => {
-          const last = c.lastElementChild;
-          if (last) {
-            last.style.height =
-              last.offsetHeight + (max - c.offsetHeight) + "px";
-          }
-        });
-      }
+      // ---- Wall ----
+      const columnCount = () => (window.innerWidth < 520 ? 1 : 2);
 
       function render() {
         const n = columnCount();
+        lastN = n;
+
         const cols = Array.from({ length: n }, () => {
           const col = document.createElement("div");
           col.className = "wall-col";
@@ -184,55 +231,93 @@
 
         gallery.replaceChildren(...cols);
 
-        // Clear heights left over from the previous layout
-        allItems.forEach((a) => (a.style.height = ""));
-
         const colW = (gallery.clientWidth - GAP * (n - 1)) / n;
         const heights = Array(n).fill(0);
 
-        // Each tile goes into the currently shortest column
         allItems
-          .filter(
-            (a) =>
-              current === "all" ||
-              a.dataset.category.split(" ").includes(current),
-          )
+          .filter((a) => current === "all" || catsOf(a).includes(current))
           .forEach((a) => {
             const img = a.querySelector("img");
             const ratio = img.naturalHeight / img.naturalWidth || 1;
-            const h = Math.min(ratio * colW, 640);
+            const h = Math.min(ratio * colW, MAX_H);
             const i = heights.indexOf(Math.min(...heights));
             cols[i].appendChild(a);
             heights[i] += h + GAP;
           });
-
-        equalize();
       }
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          movePill(tab);
-          current = tab.dataset.category;
-          render();
-        });
+      stickersEl.addEventListener("click", (e) => {
+        const b = e.target.closest(".sticker");
+        if (!b) return;
+
+        stickersEl
+          .querySelectorAll(".sticker")
+          .forEach((s) => s.classList.remove("active"));
+        b.classList.add("active");
+
+        current = b.dataset.category;
+        render();
       });
 
-      let lastN = columnCount();
-      const activeTab = () => document.querySelector(".tab.active");
-
       window.addEventListener("resize", () => {
-        movePill(activeTab());
-        if (columnCount() !== lastN) {
-          lastN = columnCount();
-          render();
-        } else {
-          equalize();
+        if (columnCount() !== lastN) render();
+      });
+
+      // ---- Lightbox (projects with display: lightbox) ----
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = lightbox.querySelector("img");
+      const lbCaption = lightbox.querySelector("figcaption");
+      const lbClose = lightbox.querySelector(".lightbox-close");
+      let lastTile = null;
+
+      function openLightbox(tile) {
+        lastTile = tile;
+        const title = tile.querySelector(".caption strong").textContent;
+        const category = tile.querySelector(".caption em").textContent;
+
+        lbImg.src = tile.dataset.full;
+        lbImg.alt = title;
+        lbCaption.replaceChildren(
+          Object.assign(document.createElement("span"), { textContent: title }),
+          Object.assign(document.createElement("span"), {
+            textContent: category,
+          }),
+        );
+
+        lightbox.hidden = false;
+        document.documentElement.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lbImg.removeAttribute("src");
+        document.documentElement.style.overflow = "";
+        lastTile?.focus();
+      }
+
+      gallery.addEventListener("click", (e) => {
+        const tile = e.target.closest("a");
+        if (!tile || tile.dataset.display !== "lightbox") return;
+        e.preventDefault();
+        openLightbox(tile);
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target.closest(".lightbox-close")) {
+          closeLightbox();
         }
       });
 
-      // Wait for the images so we know their sizes, then lay out the wall
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "Tab") {
+          e.preventDefault();
+          lbClose.focus();
+        }
+      });
+
       Promise.all(
         allItems.map((a) =>
           a
@@ -244,12 +329,6 @@
         render();
         gallery.classList.add("ready");
       });
-
-      movePill(activeTab());
-
-      // Re-place the pill whenever a tab changes size (e.g. when Inter loads)
-      const ro = new ResizeObserver(() => movePill(activeTab()));
-      tabs.forEach((t) => ro.observe(t));
     </script>
   </body>
 </html>

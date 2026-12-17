@@ -4,12 +4,10 @@ category: uiux
 year: 2026
 role: Ui, Ux & Data Viz
 tools: Figma
-order: 9
-cover: /assets/images/homehub1.png
+order: 3
+cover: /assets/images/homehub-index.jpeg
 intro: "Smart Home Hub - Eco-Energy & Comfort App"
 photos:
-  - src: /assets/images/homehub1.png
-    size: full
   - src: /assets/images/homehub3.png
     size: half
   - src: /assets/images/homehub2.png

@@ -5,7 +5,7 @@ year: 2026
 role: UI/UX & Web Design
 tools: Figma
 order: 10
-cover: /assets/images/cinemon.png
+cover: /assets/images/cinemon-index.png
 intro: "Cinemon - Independent Cinema & Editorial Web Platform"
 photos:
   - src: /assets/images/cinemon.png
