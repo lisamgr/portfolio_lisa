@@ -4,8 +4,8 @@ category: uiux
 year: 2026
 role: End-to-End UX & UI Design
 tools: Figma
-order: 11
-cover: /assets/images/icare.png
+order: 2
+cover: /assets/images/icare-index.png
 intro: "I-Care - Enterprise Fleet Management Platform"
 photos:
   - src: /assets/images/icare.png

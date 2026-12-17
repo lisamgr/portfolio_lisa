@@ -1,6 +1,7 @@
 ---
 title: Drifted
 category: packaging
+display: lightbox
 year: 2020
 role: Packaging & Brand Design
 tools: Illustrator, Photoshop

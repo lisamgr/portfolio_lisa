@@ -5,7 +5,7 @@ year: 2024
 role: Packaging & identity
 tools: Illustrator, Photoshop
 order: 10
-cover: /assets/images/nuch.png
+cover: /assets/images/nuch-index.png
 intro: "Nuch - Packaging & Brand Identity"
 photos:
   - src: /assets/images/nuch.png

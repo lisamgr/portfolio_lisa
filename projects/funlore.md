@@ -5,7 +5,7 @@ year: 2020
 role: Personal Project — Cover Art & Photo Manipulation
 tools: Photoshop
 order: 17
-cover: /assets/images/funlore2.jpg
+cover: /assets/images/funlore1.jpg
 intro: "Concept artwork for Taylor Swift's Folklore"
 photos:
   - src: /assets/images/funlore1.jpg

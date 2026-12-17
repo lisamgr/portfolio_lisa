@@ -1,6 +1,7 @@
 ---
 title: The Glass Witch
 category: graphic-design
+display: lightbox
 year: 2021
 role: Book Cover & Illustration
 tools: Illustrator, Photoshop
