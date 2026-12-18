@@ -1,6 +1,7 @@
 /* ========================================
+   TOKENS
    Light theme by default. Night mode: set
-   data-theme="dark" on <html> 
+   data-theme="dark" on <html>
 ======================================== */
 
 :root {
@@ -107,7 +108,7 @@ button {
 }
 
 /* ========================================
-   HOME LAYOUT
+   LAYOUT (home, project, resume)
 ======================================== */
 
 .layout {
@@ -291,7 +292,7 @@ button {
 }
 
 /* ========================================
-   WALL (two columns)
+   WALL (home)
 ======================================== */
 
 .wall {
@@ -440,88 +441,43 @@ button {
 }
 
 /* ========================================
-   TABLET / MOBILE (panel moves above the wall)
+   PROJECT + RESUME PAGES
 ======================================== */
 
-@media (max-width: 999px) {
-  .layout {
-    flex-direction: column;
-  }
-
-  .panel {
-    position: static;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-  }
-
-  .title {
-    font-size: clamp(3.25rem, 11vw, 5rem);
-  }
-
-  .panel-foot {
-    margin-top: 2.5rem;
-    padding-right: 80px;
-  }
-
-  .layout > main {
-    width: 100%;
-  }
-}
-
-/* ========================================
-   SUB-PAGES (project, resume)
-======================================== */
-============================
-  SUB-PAGES
-  (project, resume)
-  ========================================
-  */
-  main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.container {
-  width: 80%;
-  margin: 3rem auto 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.site-header {
-  display: flex;
+.project-sidebar {
   justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.85rem;
-
-  .brand {
-    font-weight: 600;
-    text-transform: lowercase;
-  }
-
-  p {
-    color: var(--soft);
-    text-transform: lowercase;
-    text-align: right;
-  }
 }
 
-.back {
+.sidebar-home {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.sidebar-role {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--soft);
+}
+
+.project-sidebar .back {
   display: inline-block;
-  margin-top: 2rem;
-  font-size: 0.85rem;
+  margin-top: 1.5rem;
+  font: 400 0.85rem var(--mono);
   color: var(--soft);
   text-transform: lowercase;
 }
 
+.project-sidebar .back:hover {
+  color: var(--ink);
+}
+
+/* Project content */
+
 .project {
   --accent: var(--ink);
+  min-width: 0;
+  flex: 1;
 }
 .project[data-category~="uiux"] {
   --accent: var(--orange);
@@ -531,6 +487,12 @@ button {
 }
 .project[data-category~="digital"] {
   --accent: var(--yellow);
+}
+
+.container-project {
+  width: 90%;
+  max-width: 1080px;
+  margin: 3rem auto;
 }
 
 .project-title {
@@ -570,7 +532,6 @@ button {
   }
 }
 
-.intro-text,
 .project .intro {
   max-width: 760px;
   margin-top: 3rem;
@@ -689,98 +650,6 @@ button {
   border-color: var(--ink);
 }
 
-/* Footer of the sub-pages */
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-  font: 400 0.8rem var(--mono);
-  color: var(--soft);
-  margin-top: auto;
-}
-
-.socials {
-  display: flex;
-  gap: 1rem;
-}
-
-.socials a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-@media (max-width: 700px) {
-  .container {
-    width: 92%;
-  }
-
-  .meta {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .photos {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Project sidebar */
-
-.project-sidebar {
-  justify-content: space-between;
-}
-
-.sidebar-home {
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
-.sidebar-role {
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
-  color: var(--soft);
-}
-
-.project-sidebar .back {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font: 400 0.85rem var(--mono);
-  color: var(--soft);
-}
-
-.project-sidebar .back:hover {
-  color: var(--ink);
-}
-
-/* Project content */
-
-.project {
-  min-width: 0;
-  flex: 1;
-}
-
-.container-project {
-  width: 90%;
-  max-width: 1080px;
-  margin: 3rem auto;
-}
-
-/* Mobile */
-
-@media (max-width: 999px) {
-  .project-sidebar {
-    min-height: 300px;
-  }
-
-  .container-project {
-    width: 100%;
-    margin-top: 1rem;
-  }
-}
-
 /* ========================================
    LIGHTBOX
 ======================================== */
@@ -838,5 +707,55 @@ footer {
 @keyframes lightbox-in {
   from {
     opacity: 0;
+  }
+}
+
+/* ========================================
+   TABLET / MOBILE
+   
+======================================== */
+
+@media (max-width: 999px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .panel {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .project-sidebar {
+    min-height: 300px;
+  }
+
+  .title {
+    font-size: clamp(3.25rem, 11vw, 5rem);
+  }
+
+  .panel-foot {
+    margin-top: 2.5rem;
+    padding-right: 80px;
+  }
+
+  .layout > main {
+    width: 100%;
+  }
+
+  .container-project {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photos {
+    grid-template-columns: 1fr;
   }
 }
