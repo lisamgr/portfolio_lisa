@@ -759,3 +759,11 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.who-sub {
+  display: block;
+  margin-top: 0.15rem;
+
+  font-size: 0.85rem;
+  color: black;
+}
